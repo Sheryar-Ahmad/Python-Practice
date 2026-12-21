@@ -7,9 +7,13 @@ class StudentManager:
         self.names.append(name)
         self.scores.append(score)
 
+    def show_students(self):
+        for i in range(len(self.names)):
+            print(self.names[i], "->", self.scores[i])
+
 
 if __name__ == "__main__":
     manager = StudentManager()
     manager.add_student("Ali", 85)
-    print("Students:", manager.names)
-    print("Scores:", manager.scores)
+    manager.add_student("Sara", 92)
+    manager.show_students()
