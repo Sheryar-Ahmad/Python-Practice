@@ -17,6 +17,12 @@ class StudentManager:
             total += score
         return total / len(self.scores)
 
+    def find_student(self, name):
+        for i in range(len(self.names)):
+            if self.names[i] == name:
+                return self.scores[i]
+        return -1
+
 
 if __name__ == "__main__":
     manager = StudentManager()
@@ -24,3 +30,5 @@ if __name__ == "__main__":
     manager.add_student("Sara", 92)
     manager.show_students()
     print("Average:", manager.get_average())
+    print("Sara score:", manager.find_student("Sara"))
+    print("Bob score:", manager.find_student("Bob"))
