@@ -11,9 +11,16 @@ class StudentManager:
         for i in range(len(self.names)):
             print(self.names[i], "->", self.scores[i])
 
+    def get_average(self):
+        total = 0
+        for score in self.scores:
+            total += score
+        return total / len(self.scores)
+
 
 if __name__ == "__main__":
     manager = StudentManager()
     manager.add_student("Ali", 85)
     manager.add_student("Sara", 92)
     manager.show_students()
+    print("Average:", manager.get_average())
